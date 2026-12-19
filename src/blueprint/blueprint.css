@@ -90,12 +90,16 @@
   }
 }
 
-@keyframes bpDrop {
-  0% {
-    transform: translateY(-100%);
+/* Timed reveal for the homepage opening. The wait is set per element with --bp-delay. */
+@keyframes bpReveal {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
   }
-  60%,
-  100% {
-    transform: translateY(200%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .bp-delay-reveal {
+    animation: bpReveal 0.9s cubic-bezier(0.23, 1, 0.32, 1) var(--bp-delay, 0ms) backwards;
   }
 }

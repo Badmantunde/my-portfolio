@@ -40,23 +40,26 @@ function FeatureSheet({ feature, index }: { feature: ProjectFeature; index: numb
 
   return (
     <article ref={ref} className="grid items-center gap-10 py-14 md:py-20 lg:grid-cols-12 lg:gap-16">
-      <figure className={cn('relative lg:col-span-5', flipped && 'lg:order-2 lg:col-start-8')}>
+      <figure className={cn('relative', feature.wide ? 'lg:col-span-7' : 'lg:col-span-5', flipped && 'lg:order-2', flipped && (feature.wide ? 'lg:col-start-6' : 'lg:col-start-8'))}>
         <DimensionLine label={`${code} · Screen`} className="mb-5" />
-        <div className="relative overflow-hidden bg-bp-deep/50 px-[14%] py-10">
+        <div className={cn('relative overflow-hidden bg-bp-deep/50 py-10', feature.wide ? 'px-[5%]' : 'px-[14%]')}>
           <BlueprintGrid vignette={false} className="opacity-60" />
           <img
             src={feature.image}
             alt={feature.imageAlt}
             loading="lazy"
             decoding="async"
-            width={923}
-            height={2000}
-            className="relative mx-auto h-auto w-full max-w-[300px] drop-shadow-[0_28px_48px_rgba(0,0,0,0.5)]"
+            width={feature.wide?.width ?? 923}
+            height={feature.wide?.height ?? 2000}
+            className={cn(
+              'relative mx-auto h-auto w-full drop-shadow-[0_28px_48px_rgba(0,0,0,0.5)]',
+              !feature.wide && 'max-w-[300px]'
+            )}
           />
         </div>
       </figure>
 
-      <div className={cn('lg:col-span-6', flipped ? 'lg:order-1 lg:col-start-1' : 'lg:col-start-7')}>
+      <div className={cn(feature.wide ? 'lg:col-span-5' : 'lg:col-span-6', flipped ? 'lg:order-1 lg:col-start-1' : feature.wide ? 'lg:col-start-8' : 'lg:col-start-7')}>
         <span className="bp-label bp-num text-bp-cyan">{code}</span>
         <h3 data-reveal className="bp-heading mt-4 text-4xl text-bp-text md:text-5xl">
           {feature.title}
@@ -124,15 +127,21 @@ export function ProjectPage() {
           <ul className="mt-6 flex flex-wrap gap-x-8 gap-y-3">
             {[...(project.liveUrl ? [{ label: 'Visit live site', href: project.liveUrl }] : []), ...project.links].map((link) => (
               <li key={link.href}>
-                <a
-                  href={link.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="bp-label inline-flex items-center gap-2 text-bp-cyan transition-colors hover:text-bp-text"
-                >
-                  {link.label} <span aria-hidden="true">↗</span>
-                  <span className="sr-only">(opens in a new tab)</span>
-                </a>
+                {link.href.startsWith('/') ? (
+                  <Link to={link.href} className="bp-label inline-flex items-center gap-2 text-bp-cyan transition-colors hover:text-bp-text">
+                    {link.label} <span aria-hidden="true">→</span>
+                  </Link>
+                ) : (
+                  <a
+                    href={link.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="bp-label inline-flex items-center gap-2 text-bp-cyan transition-colors hover:text-bp-text"
+                  >
+                    {link.label} <span aria-hidden="true">↗</span>
+                    <span className="sr-only">(opens in a new tab)</span>
+                  </a>
+                )}
               </li>
             ))}
           </ul>
@@ -181,9 +190,9 @@ export function ProjectPage() {
       {project.journey && (
         <section aria-labelledby="bp-journey-title" className="border-t border-bp-line py-24 md:py-32">
           <div className={SHEET}>
-            <BlueprintSectionLabel index={code()} title="Order journey" meta={`${project.journey.length} stages`} />
+            <BlueprintSectionLabel index={code()} title="User journey" meta={`${project.journey.length} stages`} />
             <h2 id="bp-journey-title" className="bp-heading mt-10 max-w-3xl text-4xl text-bp-text sm:text-5xl lg:text-[64px]">
-              From craving to doorstep.
+              {project.journeyTitle ?? 'The journey.'}
             </h2>
             <StageLine stages={project.journey} className="mt-16 md:mt-24" />
           </div>

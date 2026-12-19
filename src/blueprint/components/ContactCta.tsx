@@ -1,6 +1,6 @@
 import { useRef } from 'react'
-import { Link } from 'react-router-dom'
 import { SHEET, useBlueprintMotion } from '../lib/motion'
+import { BlueprintButton } from './BlueprintButton'
 import { BlueprintGrid } from './BlueprintGrid'
 import { ConstructionLine } from './ConstructionLine'
 
@@ -26,15 +26,7 @@ export function ContactCta({ title = 'Let’s build something meaningful.', serv
         <div className="mt-10 h-16 w-px">
           <ConstructionLine orientation="vertical" tone="accent" />
         </div>
-        <Link
-          to={service ? `/contact?service=${service}` : '/contact'}
-          className="group relative inline-flex items-center gap-4 border border-bp-cyan/60 px-8 py-4 transition-colors hover:border-bp-cyan hover:bg-bp-cyan/10"
-        >
-          <span aria-hidden="true" className="absolute -left-px -top-px h-2 w-2 border-l border-t border-bp-cyan" />
-          <span aria-hidden="true" className="absolute -bottom-px -right-px h-2 w-2 border-b border-r border-bp-cyan" />
-          <span className="bp-label text-[11px] text-bp-text">Start a project</span>
-          <span aria-hidden="true" className="text-bp-cyan transition-transform group-hover:translate-x-1">→</span>
-        </Link>
+        <BlueprintButton to={service ? `/contact?service=${service}` : '/contact'}>Start a project</BlueprintButton>
       </div>
     </section>
   )

@@ -5,7 +5,7 @@ import { BlueprintSectionLabel } from '../components/BlueprintSectionLabel'
 import { SHEET, useBlueprintMotion } from '../lib/motion'
 import { ProjectShowcase } from '../projects/ProjectShowcase'
 
-const HOME_PROJECTS = 3
+const HOME_PROJECTS = 4
 
 /** Home-page preview of the work. */
 export function SelectedWork() {

@@ -32,7 +32,7 @@ export function Testimonials({ index = '04' }: { index?: string }) {
           ))}
         </ul>
         <h3 className="bp-label mt-10 text-bp-cyan">See it live</h3>
-        <ul className="mt-6 grid border-l border-t border-bp-line sm:grid-cols-2 lg:grid-cols-5">
+        <ul className="mt-6 grid border-l border-t border-bp-line sm:grid-cols-2 lg:grid-cols-3">
           {liveWork.map((item) => (
             <li key={item.href} className="border-b border-r border-bp-line">
               <a href={item.href} target="_blank" rel="noopener" className="group block h-full px-5 py-6">

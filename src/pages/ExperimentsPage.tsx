@@ -121,23 +121,17 @@ export function ExperimentsPage() {
         className="scroll-mt-20 border-t border-bp-line bg-bp-deep/25 py-24 md:py-32"
       >
         <div className={SHEET}>
-          <BlueprintSectionLabel index="06.1" title="Party Padi" meta="Interactive prototype" />
+          <BlueprintSectionLabel index="06.1" title="PartyPadi" meta="Interactive prototype" />
           <div className="mt-12 grid gap-8 md:mt-16 lg:grid-cols-12">
             <h2 id="bp-stadium-title" className="bp-heading text-4xl text-bp-text sm:text-5xl lg:col-span-7 lg:text-[64px]">
               Choosing seats in 3D.
             </h2>
             <p className="max-w-md self-end text-base leading-relaxed text-bp-muted lg:col-span-4 lg:col-start-9">
-              A seat map I am prototyping for Party Padi. Instead of a flat list of ticket types, you see the whole venue:
+              A seat map I am prototyping for PartyPadi. Instead of a flat list of ticket types, you see the whole venue:
               price and seats left for every block, at a glance.
-              <a
-                href="https://partypadi.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="bp-label mt-5 flex items-center gap-2 text-bp-cyan transition-colors hover:text-bp-text"
-              >
-                partypadi.com <span aria-hidden="true">↗</span>
-                <span className="sr-only">(opens in a new tab)</span>
-              </a>
+              <Link to="/work/partypadi" className="bp-label mt-5 flex items-center gap-2 text-bp-cyan transition-colors hover:text-bp-text">
+                PartyPadi case study <span aria-hidden="true">→</span>
+              </Link>
             </p>
           </div>
           <div className="mt-14 md:mt-20">

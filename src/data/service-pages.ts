@@ -176,7 +176,9 @@ export const servicePages: ServicePage[] = [
     ],
     proof: [
       { slug: 'shight-running-club', note: 'A live membership platform in Next.js and Supabase, serving 200+ active runners.' },
+      { slug: 'partypadi', note: 'My own events and ticketing product: a Next.js web app and a Flutter app on one Supabase backend.' },
       { slug: 'valgo', note: 'A delivery app on a Supabase backend, with Firebase sending push notifications.' },
+      { slug: 'valgo-website', note: 'A live Next.js marketing site with an order calculator, an email-connected contact form and a blog.' },
     ],
     faqs: [
       { question: 'What technologies do you work with?', answer: 'React, Next.js and TypeScript on the web, Flutter for mobile apps, and Supabase or Firebase for auth, data and notifications. For content sites and stores I use Webflow and Shopify.' },
@@ -297,7 +299,7 @@ export const servicePages: ServicePage[] = [
     keywords: ['mobile app developer Lagos', 'Flutter developer Nigeria', 'hire Flutter developer', 'freelance mobile app developer', 'app developer in Lagos', 'iOS and Android app developer'],
     summary: 'iOS and Android apps designed in Figma and built in Flutter from one codebase.',
     answer:
-      'Abiola Babatunde is a freelance mobile app developer in Lagos, Nigeria, who designs apps in Figma and builds them in Flutter for iOS and Android from one codebase. He is co-founder and CTO of ValGo, a delivery app live on the App Store and Google Play, and also built Aṣá Ọ̀rọ̀, a Yoruba word game.',
+      'Abiola Babatunde is a freelance mobile app developer in Lagos, Nigeria, who designs apps in Figma and builds them in Flutter for iOS and Android from one codebase. He is co-founder and CTO of ValGo, a delivery app live on the App Store and Google Play, and also built PartyPadi, a campus events app on the App Store.',
     deliverables: [
       { title: 'App UX and UI', body: 'Every screen and state designed in Figma before development begins.' },
       { title: 'Flutter development', body: 'One codebase for iOS and Android, with consistent behaviour on both.' },
@@ -323,6 +325,7 @@ export const servicePages: ServicePage[] = [
     ],
     proof: [
       { slug: 'valgo', note: 'Live on the App Store and Google Play: a delivery app with a meal builder, order tracking and a verified delivery code.' },
+      { slug: 'partypadi', note: 'Live on the App Store: a campus events app with group planning, ticketing and door check-in.' },
       { slug: 'asa-oro', note: 'A Yoruba word game with progressive levels, daily puzzles and offline-ready play.' },
     ],
     faqs: [
@@ -371,6 +374,7 @@ export const servicePages: ServicePage[] = [
       { title: 'Build and launch', body: 'Development, testing on phones, and a handover for your team.' },
     ],
     proof: [
+      { slug: 'valgo-website', note: 'A live landing page and marketing site in Next.js, with separate pages for customers, vendors and riders.' },
       { slug: 'eclat-studio-paris', note: 'A luxury beauty studio site built around services, studio story and booking.' },
       { slug: 'dart-agro-systems', note: 'A premium AgriTech site with product showcases and lead-generation paths.' },
       { slug: 'svengali-designs', note: 'A live Webflow site for a Lagos furniture maker, built with Sceptre Graphics.' },

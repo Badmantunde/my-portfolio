@@ -41,10 +41,6 @@ export function cn(...classes: (string | false | null | undefined)[]) {
   return classes.filter(Boolean).join(' ')
 }
 
-export function clamp01(value: number) {
-  return Math.min(1, Math.max(0, value))
-}
-
 /** Tracks a media query. Returns `initial` during SSR and the first client render to keep hydration stable. */
 export function useMediaQuery(query: string, initial = false) {
   const [matches, setMatches] = useState(initial)

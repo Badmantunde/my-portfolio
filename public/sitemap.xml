@@ -89,7 +89,17 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://www.abiolababatunde.com/work/partypadi</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://www.abiolababatunde.com/work/shight-running-club</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.abiolababatunde.com/work/valgo-website</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>

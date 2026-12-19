@@ -3,6 +3,7 @@
 export const liveWork = [
   { name: 'ValGo on the App Store', note: 'iPhone app, published under my name', href: 'https://apps.apple.com/app/valgo/id6813619549' },
   { name: 'ValGo on Google Play', note: 'Android app, published under my name', href: 'https://play.google.com/store/apps/details?id=com.valgo.customer' },
+  { name: 'PartyPadi on the App Store', note: 'Campus events app, my own product', href: 'https://apps.apple.com/ng/app/partypadi/id6823262137' },
   { name: 'Shight Running Club', note: 'Next.js membership platform', href: 'https://www.shightrunningclub.com/' },
   { name: 'Just What You Need', note: 'Shopify store', href: 'https://www.shopjustwhatyouneed.com/' },
   { name: 'Svengali Designs', note: 'Webflow site, built with Sceptre Graphics', href: 'https://www.svengalidesigns.com/' },

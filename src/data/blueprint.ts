@@ -6,27 +6,18 @@ import { socialLinks } from './social'
  * and contact. Projects live in work.ts.
  */
 
-export type HeroSource =
-  | { type: 'video'; src: string; portraitSrc?: string; fps: number }
-  | { type: 'sequence'; frameCount: number; frameUrl: (index: number) => string }
-
 export const heroMedia = {
-  /** Switch to { type: 'sequence', ... } (see scripts/build-blueprint-frames.sh) if video seeking proves unreliable. */
-  source: {
-    type: 'video',
-    /** 16:9, 1920 × 1080. Encoded with a keyframe every 6 frames so scrubbing lands quickly in both directions. */
-    src: '/video/hero-landscape.mp4',
-    /** 9:16, 720 × 1280, for portrait screens. */
-    portraitSrc: '/video/hero-portrait.mp4',
-    fps: 24,
-  } as HeroSource,
+  /** 16:9, 1920 × 1080. The name drawing itself in about 4 seconds; plays once on load. */
+  src: '/video/hero-landscape-intro.mp4',
+  /** 9:16, 720 × 1280, for portrait screens. */
+  portraitSrc: '/video/hero-portrait-intro.mp4',
   /**
    * First frame of each cut, in the prerendered HTML under the film. It paints before any script runs, so it is
    * the page's largest paint instead of the film, whose source is only chosen after hydration.
    */
   startPoster: '/video/hero-landscape-start.jpg',
   portraitStartPoster: '/video/hero-portrait-start.jpg',
-  /** Last frame (completed blueprint), shown instead of the film under reduced motion. */
+  /** Last frame (completed blueprint), shown when the film has already played or should not play. */
   finalPoster: '/video/hero-landscape-final.jpg',
   portraitFinalPoster: '/video/hero-portrait-final.jpg',
   /** Canvas colour sampled from the film's edges, so letterboxing has no visible edge. */
@@ -90,9 +81,9 @@ export interface Experiment {
 /** Creative-coding pieces, prototypes and explorations. Empty slots on the page show as Coming soon. */
 export const experiments: Experiment[] = [
   {
-    title: 'Party Padi: choosing seats in 3D',
+    title: 'PartyPadi: choosing seats in 3D',
     description:
-      'A stadium seat map for Party Padi (partypadi.com), a project I am experimenting on. Spin the bowl, hover any block of seats to see its price and how many are left, and click to pin it. Pure SVG, no 3D library.',
+      'A stadium seat map for PartyPadi, the campus events app I am building. Spin the bowl, hover any block of seats to see its price and how many are left, and click to pin it. Pure SVG, no 3D library.',
     illustration: 'party-ticket',
     anchor: 'party-padi-stadium',
     tags: ['React', 'SVG', '3D projection'],

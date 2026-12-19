@@ -29,7 +29,7 @@ export const faqs: FAQ[] = [
   {
     question: 'What have you shipped?',
     answer:
-      'Shipped work includes ValGo, a delivery app I co-founded and built in Flutter on Supabase, the Shight Running Club membership platform (Next.js and Supabase), the JWYN Shopify store for a Lagos retailer, the Svengali Designs website in Webflow, and Aṣá Ọ̀rọ̀, a Yoruba word game built in Flutter. I have also designed mobile apps and websites for fintech, Web3, music, beauty, and AgriTech clients.',
+      'Shipped work includes ValGo, a delivery app I co-founded and built in Flutter on Supabase, the ValGo website in Next.js, PartyPadi, my own campus events and ticketing app, the Shight Running Club membership platform (Next.js and Supabase), the JWYN Shopify store for a Lagos retailer, the Svengali Designs website in Webflow, and Aṣá Ọ̀rọ̀, a Yoruba word game built in Flutter. I have also designed mobile apps and websites for fintech, Web3, music, beauty, and AgriTech clients.',
   },
   {
     question: 'What does your process look like from kickoff to launch?',

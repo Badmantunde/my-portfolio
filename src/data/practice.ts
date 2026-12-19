@@ -40,6 +40,7 @@ export const aboutStory = {
       heading: 'What I do today',
       paragraphs: [
         'I am co-founder and CTO of ValGo, a delivery app that launched at Olabisi Onabanjo University in Ago Iwoye and passed 100 orders in its first two months. I designed the customer app and built it in Flutter on Supabase.',
+        'I am also building PartyPadi, a campus events and ticketing app that is live on the App Store and the web.',
         'I also work as a freelance product designer who builds. I design in Figma and ship in Webflow, Shopify, Next.js, and Flutter. Recent work includes a Webflow site for a Lagos furniture maker, a membership platform for a Lagos running club, a Shopify store for a Lagos retailer, and a Flutter game that teaches Yoruba.',
         'The thread from those Lagos street flyers to the products I ship now is the same: understand the audience, design with intention, and build something that works in the real world.',
       ],

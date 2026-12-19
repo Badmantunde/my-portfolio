@@ -1,184 +1,60 @@
-import { useEffect, useRef, useState } from 'react'
+import { useState, type CSSProperties } from 'react'
+import { Link } from 'react-router-dom'
 import { heroMedia } from '../../data/blueprint'
+import { BlueprintButton } from '../components/BlueprintButton'
 import { BlueprintGrid } from '../components/BlueprintGrid'
 import { CoordinateMarker } from '../components/CoordinateMarker'
-import { clamp01, cn, REDUCED_MOTION, useMediaQuery, withGsap } from '../lib/motion'
-import { BlueprintFallback } from './BlueprintFallback'
-import { ImageSequenceCanvas } from './ImageSequenceCanvas'
-import { ScrollControlledVideo } from './ScrollControlledVideo'
-import { ScrollIndicator } from './ScrollIndicator'
-import type { FrameRenderer } from './types'
-
-/** Share of the pinned scroll spent constructing; the rest holds the finished blueprint before release. */
-const CONSTRUCT_SHARE = 0.88
-
-type Mode = 'media' | 'fallback'
-
-function prefersLightweight() {
-  const nav = navigator as Navigator & { connection?: { saveData?: boolean }; deviceMemory?: number }
-  return Boolean(nav.connection?.saveData) || (nav.deviceMemory !== undefined && nav.deviceMemory <= 2)
-}
+import { cn } from '../lib/motion'
+import { BlueprintFilm, hasPlayedIntro } from './BlueprintFilm'
 
 /**
- * Pinned hero whose film is driven by scroll position: down constructs the identity, up deconstructs it.
- * The section is tall (scroll distance) and its stage is CSS-sticky, so native scrolling is never hijacked;
- * ScrollTrigger only reads progress and hands it to whichever renderer is active.
+ * One-screen opening: the name draws itself once while the two actions fade in after a short delay.
+ * Nothing depends on scrolling. The actions are in the prerendered HTML and their reveal is CSS only, so they appear
+ * even if scripts are slow or blocked.
  */
 export function BlueprintHero() {
-  const sectionRef = useRef<HTMLElement>(null)
-  const rendererRef = useRef<FrameRenderer>(null)
-  const progressRef = useRef(0)
-  const indicatorRef = useRef<HTMLDivElement>(null)
-  const readoutRef = useRef<HTMLSpanElement>(null)
-  const completeRef = useRef<HTMLDivElement>(null)
-  const reducedMotion = useMediaQuery(REDUCED_MOTION)
-  const [mode, setMode] = useState<Mode>('media')
-
-  useEffect(() => {
-    if (prefersLightweight()) setMode('fallback')
-  }, [])
-
-  useEffect(() => {
-    const section = sectionRef.current
-    if (!section || reducedMotion) return
-    return withGsap(({ gsap, ScrollTrigger }) => {
-      const render = (scrollProgress: number) => {
-        const progress = clamp01(scrollProgress / CONSTRUCT_SHARE)
-        progressRef.current = progress
-        rendererRef.current?.setProgress(progress)
-        if (indicatorRef.current) indicatorRef.current.style.opacity = String(1 - clamp01(scrollProgress * 14))
-        if (readoutRef.current) readoutRef.current.textContent = String(Math.round(progress * 100)).padStart(3, '0')
-        if (completeRef.current) completeRef.current.style.opacity = String(clamp01((progress - 0.97) / 0.03))
-      }
-
-      // A proxy tween gives a short scrub lag (smooths wheel steps) without a second timeline fighting the film.
-      const proxy = { progress: 0 }
-      const tween = gsap.to(proxy, {
-        progress: 1,
-        ease: 'none',
-        onUpdate: () => render(proxy.progress),
-        scrollTrigger: { trigger: section, start: 'top top', end: 'bottom bottom', scrub: 0.35 },
-      })
-      render(tween.scrollTrigger?.progress ?? 0)
-      ScrollTrigger.refresh()
-
-      return () => {
-        tween.scrollTrigger?.kill()
-        tween.kill()
-      }
-    })
-  }, [reducedMotion])
-
-  // A renderer that mounts later (after a fallback switch) picks up the current frame.
-  useEffect(() => {
-    rendererRef.current?.setProgress(reducedMotion ? 1 : progressRef.current)
-  }, [mode, reducedMotion])
-
-  const fill = 'absolute inset-0 h-full w-full object-contain'
-  const source = heroMedia.source
-  const portraitCut = mode === 'media' && source.type === 'video' && Boolean(source.portraitSrc)
-  let stageMedia
-  if (reducedMotion && mode === 'media') {
-    stageMedia = (
-      <picture>
-        <source media="(orientation: portrait)" srcSet={heroMedia.portraitFinalPoster} width={720} height={1280} />
-        <img src={heroMedia.finalPoster} alt="" className={fill} width={1600} height={900} decoding="async" />
-      </picture>
-    )
-  } else if (mode === 'fallback') {
-    stageMedia = <BlueprintFallback ref={rendererRef} className={fill} />
-  } else if (source.type === 'sequence') {
-    stageMedia = (
-      <ImageSequenceCanvas
-        ref={rendererRef}
-        frameCount={source.frameCount}
-        frameUrl={source.frameUrl}
-        className={fill}
-        onError={() => setMode('fallback')}
-      />
-    )
-  } else {
-    stageMedia = (
-      <>
-        <picture>
-          <source media="(orientation: portrait)" srcSet={heroMedia.portraitStartPoster} width={720} height={1280} />
-          <img
-            src={heroMedia.startPoster}
-            alt=""
-            className={fill}
-            width={1600}
-            height={900}
-            // React 18 does not know fetchPriority yet; the lowercase attribute passes straight through.
-            {...{ fetchpriority: 'high' }}
-            decoding="async"
-          />
-        </picture>
-        <ScrollControlledVideo
-          ref={rendererRef}
-          src={source.src}
-          portraitSrc={source.portraitSrc}
-          fps={source.fps}
-          className={fill}
-          onError={() => setMode('fallback')}
-        />
-      </>
-    )
-  }
+  const [still] = useState(hasPlayedIntro)
+  const reveal = still ? '' : 'bp-delay-reveal'
 
   return (
     <section
       id="top"
-      ref={sectionRef}
       aria-labelledby="bp-hero-title"
-      className={reducedMotion ? 'relative h-[100svh]' : 'relative h-[280svh] md:h-[420vh]'}
+      className="relative flex min-h-[100svh] flex-col overflow-hidden"
       style={{ backgroundColor: heroMedia.canvasColor }}
     >
+      {/* Sighted visitors read the name in the film, so the heading is for screen readers and search engines. */}
       <h1 id="bp-hero-title" className="sr-only">
-        Abiola Babatunde, product designer and developer in Lagos, co-founder and CTO of ValGo, building in Webflow,
-        Shopify, Next.js and Flutter
+        Abiola Babatunde, product designer and developer in Lagos. I design and build websites, apps and online stores.
       </h1>
+      <BlueprintGrid className="opacity-40" />
 
-      <div className="sticky top-0 h-[100svh] overflow-hidden">
-        <BlueprintGrid className="opacity-40" />
-
-        {/*
-          The film is contained in the viewport: the 16:9 cut on landscape screens, the 9:16 cut on portrait ones.
-          The SVG fallback only exists in 16:9, so on portrait screens it is enlarged until its empty margins crop.
-        */}
-        <div className="absolute inset-0 flex items-center justify-center">
-          <div
-            className={cn(
-              'bp-video-feather relative aspect-video w-full max-w-[calc(100svh*16/9)] shrink-0',
-              portraitCut
-                ? 'portrait:aspect-[9/16] portrait:max-w-[calc(100svh*9/16)]'
-                : 'portrait:w-[118vw] portrait:max-w-none'
-            )}
-          >
-            {stageMedia}
-          </div>
+      {/* The film is taller than this space on purpose: its empty margins run under the buttons, its drawing does not. */}
+      <div className="relative mt-14 flex min-h-[200px] flex-1 items-center justify-center md:mt-16 [@media(max-height:520px)]:min-h-[130px]">
+        <div
+          className={cn(
+            'bp-video-feather absolute left-1/2 top-1/2 aspect-video w-full max-w-[calc(100svh*16/9)] -translate-x-1/2 -translate-y-[46%]',
+            'portrait:aspect-[9/16] portrait:w-[88%] portrait:max-w-[calc(88svh*9/16)] portrait:-translate-y-[51%]',
+            '[@media(max-height:520px)]:landscape:max-w-[calc(62svh*16/9)]'
+          )}
+        >
+          <BlueprintFilm />
         </div>
+      </div>
 
-        {/* Sheet furniture */}
-        <div className="pointer-events-none absolute inset-0 px-5 md:px-10">
-          <div className="absolute left-5 right-5 top-20 flex items-center justify-between md:left-10 md:right-10 md:top-24 [@media(max-height:520px)]:hidden">
-            <CoordinateMarker label="Sheet 01 · Identity" className="max-[359px]:invisible" />
-            <span className="bp-label">
-              Portfolio <span className="text-bp-cyan/60">/</span> 2026
-            </span>
-          </div>
+      <div className="pointer-events-none absolute left-10 right-10 top-24 hidden items-center justify-between landscape:lg:flex">
+        <CoordinateMarker label="Sheet 01 · Identity" />
+        <span className="bp-label">
+          Portfolio <span className="text-bp-cyan/60">/</span> 2026
+        </span>
+      </div>
 
-          <div className="absolute bottom-6 left-5 hidden items-center gap-3 md:left-10 landscape:flex">
-            <span className="bp-label">Construction</span>
-            <span ref={readoutRef} className="bp-label bp-num text-bp-cyan">
-              {reducedMotion ? '100' : '000'}
-            </span>
-            <span className="bp-label">%</span>
-          </div>
-          <div ref={completeRef} className="absolute bottom-6 right-5 md:right-10" style={{ opacity: reducedMotion ? 1 : 0 }}>
-            <span className="bp-label text-bp-cyan">Drawing complete ↓</span>
-          </div>
-
-          {!reducedMotion && <ScrollIndicator ref={indicatorRef} />}
+      <div className="relative mx-auto w-full max-w-[1320px] px-5 pb-8 text-center md:px-10 md:pb-12 [@media(max-height:520px)]:pb-4">
+        <div className={cn('flex flex-col items-center justify-center gap-1 min-[360px]:flex-row min-[360px]:gap-4 sm:gap-8', reveal)} style={{ '--bp-delay': '700ms' } as CSSProperties}>
+          <BlueprintButton to="/contact">Start a project</BlueprintButton>
+          <Link to="/work" className="bp-label inline-flex min-h-12 items-center whitespace-nowrap text-[11px] !text-bp-text transition-colors hover:!text-bp-cyan">
+            See my work
+          </Link>
         </div>
       </div>
     </section>

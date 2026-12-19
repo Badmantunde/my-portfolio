@@ -13,6 +13,8 @@ export interface ProjectFeature {
   callouts: string[]
   image: string
   imageAlt: string
+  /** Size of a desktop screenshot. Omitted for phone screens, which share one size. */
+  wide?: { width: number; height: number }
 }
 
 export interface WorkProject {
@@ -42,6 +44,8 @@ export interface WorkProject {
   features?: ProjectFeature[]
   /** The core user journey, drawn as a connected line. */
   journey?: { title: string; body: string }[]
+  /** Heading above the journey. */
+  journeyTitle?: string
   gallery?: string[]
   /** Topics for structured data and keywords. */
   tags: string[]
@@ -72,6 +76,7 @@ const valgo: WorkProject = {
     { label: 'App Store', href: 'https://apps.apple.com/app/valgo/id6813619549' },
     { label: 'Google Play', href: 'https://play.google.com/store/apps/details?id=com.valgo.customer' },
     { label: 'My founder notes', href: valgoArticle.href },
+    { label: 'Website case study', href: '/work/valgo-website' },
   ],
   summary:
     'A delivery app for local restaurants, pharmacies, supermarkets, bakeries and open markets, built so ordering a plate from a neighbourhood kitchen feels as precise as ordering from a chain.',
@@ -132,6 +137,7 @@ const valgo: WorkProject = {
       imageAlt: 'ValGo order tracking',
     },
   ],
+  journeyTitle: 'From craving to doorstep.',
   journey: [
     { title: 'Discover', body: 'Choose a category and a vendor that is open and close by.' },
     { title: 'Build', body: 'Assemble the plate portion by portion with a live total.' },
@@ -139,6 +145,164 @@ const valgo: WorkProject = {
     { title: 'Track', body: 'Follow each timestamped stage and reach the rider directly.' },
     { title: 'Confirm', body: 'Share the delivery code once the order checks out.' },
     { title: 'Rate', body: 'Rate the delivery to close the order.' },
+  ],
+}
+
+/** The marketing site, separate from the app above. Figures printed on the site are ValGo's marketing copy, so they are not repeated here. */
+const valgoWebsite: WorkProject = {
+  slug: 'valgo-website',
+  title: 'ValGo Website',
+  category: 'Landing Page & Marketing Website',
+  role: 'Co-founder & CTO · Website design & development',
+  year: '2026',
+  stack: ['Figma', 'Next.js', 'React', 'Tailwind CSS'],
+  extraFacts: [{ label: 'Scope', value: 'Landing page · Vendor, rider & ambassador pages · Blog' }],
+  tags: ['Next.js', 'React', 'Tailwind CSS', 'Landing page', 'Marketing website', 'SEO'],
+  seoTitle: 'ValGo Website: Landing Page Design and Next.js Build',
+  seoDescription:
+    'Case study: the ValGo landing page and marketing website, built in Next.js, with separate pages for customers, vendors and riders, an order calculator and a blog.',
+  image: '/images/valgo-website/home.jpg',
+  ogImage: { src: '/images/valgo-website/home.jpg', width: 1600, height: 1000 },
+  liveUrl: 'https://www.usevalgo.com/',
+  links: [{ label: 'App case study', href: '/work/valgo' }],
+  summary:
+    'The landing page and marketing website for ValGo, the delivery app I co-founded. It sends customers to the app, and gives vendors, riders and ambassadors a page of their own.',
+  overview:
+    'This is the public face of ValGo: a landing page for students who want to order, with separate pages for the kitchens that sell, the riders who deliver and the ambassadors who spread the word. A blog, help pages and founder profiles sit around it. I built it in Next.js, and it is live at usevalgo.com.',
+  challenge:
+    'A delivery service has to win over several groups at once, and each one asks a different question. A student wants food quickly. A kitchen owner wants to know what joining costs and what it could bring in. A rider wants to know how the work fits around lectures. One long page answering everyone would be clear to no one.',
+  approach: [
+    'Kept the landing page for customers, with one main action: download the app',
+    'Gave vendors and riders their own pages, each with its own colour, message and call to action',
+    'Showed the real app inside the page, so visitors see the product before they install it',
+    'Built an order calculator for kitchens that shows its working line by line and says it is an estimate',
+    'Connected the contact form to email, with checks to filter out bots',
+    'Added structured data, a sitemap and a blog that answers local questions, so search engines can understand the service',
+    'Respected reduced-motion settings in the animated sections',
+  ],
+  outcomesLabel: 'What is live',
+  outcomes: [
+    'A landing page at usevalgo.com with links to both app stores',
+    'Separate pages for vendors, riders and ambassadors',
+    'An interactive order calculator for kitchens',
+    'A blog, FAQ, careers and contact pages, plus founder profiles',
+  ],
+  features: [
+    {
+      title: 'One message, one button',
+      body: 'The landing page opens with the promise, a short line on what can be delivered and a single download button. The app rises from the bottom of the screen, so the product is part of the first view.',
+      callouts: ['Headline before anything else', 'One button for both app stores', 'The app in the first view', 'Clear routes for vendors and riders'],
+      image: '/images/valgo-website/home.jpg',
+      imageAlt: 'ValGo landing page with the headline Cravings don’t wait and a download button',
+      wide: { width: 1600, height: 1000 },
+    },
+    {
+      title: 'A page that speaks to kitchens',
+      body: 'The vendor page switches to green and talks about orders, not cravings. It shows the vendor app beside the offer, then explains how a kitchen joins. The names and amounts on the phone are sample content.',
+      callouts: ['Its own colour and message', 'Vendor app preview', 'Register and How it works side by side', 'Joining facts under the buttons'],
+      image: '/images/valgo-website/vendors.jpg',
+      imageAlt: 'ValGo vendor page with an illustrated kitchen and the vendor app',
+      wide: { width: 1600, height: 1000 },
+    },
+    {
+      title: 'Do the maths before you join',
+      body: 'A kitchen owner picks what they sell, then sets orders a day, average order and opening days. The total updates straight away with the sum written out below it. The amounts are estimates from the visitor’s own inputs, not ValGo’s sales.',
+      callouts: ['Presets by kitchen type', 'Sliders and day buttons', 'Working shown line by line', 'Labelled as an estimate'],
+      image: '/images/valgo-website/vendor-calculator.jpg',
+      imageAlt: 'ValGo order calculator for kitchens showing an example estimate',
+      wide: { width: 1600, height: 1270 },
+    },
+    {
+      title: 'Riders see the route',
+      body: 'The rider page is built around a map of a delivery, from the kitchen to the hall. It puts flexible hours and daily pay at the top, before any of the detail.',
+      callouts: ['Kitchen-to-hall route', 'Hours and pay up front', 'Start riding as the main action'],
+      image: '/images/valgo-website/riders.jpg',
+      imageAlt: 'ValGo rider page with a delivery route drawn on a map',
+      wide: { width: 1600, height: 1000 },
+    },
+  ],
+}
+
+/** The owner's own product. Screens use the app's demo data, so their figures must never be quoted as results. */
+const partypadi: WorkProject = {
+  slug: 'partypadi',
+  title: 'PartyPadi',
+  category: 'Campus Events & Ticketing App',
+  role: 'My own product · Design & full-stack development',
+  year: '2026',
+  stack: ['Flutter', 'Next.js', 'Supabase', 'Firebase'],
+  extraFacts: [{ label: 'Scope', value: 'iPhone app · Web app · Organizer tools' }],
+  tags: ['Flutter', 'Next.js', 'Supabase', 'Events', 'Ticketing', 'Mobile app'],
+  seoTitle: 'PartyPadi: Building a Campus Events and Ticketing App',
+  seoDescription:
+    'Case study: PartyPadi, a campus events and ticketing app I designed and built in Flutter, Next.js and Supabase. Find events, plan with friends and sell tickets.',
+  ogImage: { src: '/images/partypadi/discover.jpg', width: 508, height: 1100 },
+  liveUrl: 'https://app.partypadi.com/',
+  links: [{ label: 'App Store', href: 'https://apps.apple.com/ng/app/partypadi/id6823262137' }],
+  summary:
+    'An events app for Nigerian campuses: find out what is on, see which friends are going, plan the night together and buy a ticket. Organizers sell tickets and check guests in with the same product.',
+  screens: [
+    { src: '/images/partypadi/discover.jpg', alt: 'PartyPadi home screen showing events at a campus' },
+    { src: '/images/partypadi/event.jpg', alt: 'PartyPadi event page showing which friends are going and the ticket price' },
+    { src: '/images/partypadi/ticket.jpg', alt: 'PartyPadi ticket with a QR code for entry' },
+  ],
+  overview:
+    'PartyPadi is my own product, and I am still building it. It is live on the App Store and on the web, with both apps running on one Supabase backend. Students use it to discover events, plan outings in private groups and buy tickets. Organizers use PartyPadi Studio to publish events, sell tickets, scan guests in and request payouts.',
+  challenge:
+    'Deciding to go to an event is rarely a solo choice. People want to know who else is going, agree on a plan and only then pay. Ticketing tools usually start at the last step. On the other side, a student organizer needs sales, door check-in and payouts to work without a finance team behind them.',
+  approach: [
+    'Put friends at the centre of every event page, with privacy settings for who can see your plans',
+    'Designed Circles, private groups where friends propose an outing, vote in a poll, chat and lock in the plan',
+    'Added guest checkout, so someone can buy a ticket without creating an account',
+    'Made QR tickets that still open at the door without a connection, once loaded',
+    'Built PartyPadi Studio for organizers: ticket tiers, sales, attendee lists, door scanning and payouts',
+    'Handled prices, stock and payment confirmation on the server, so tickets cannot be oversold from the app',
+    'Built the mobile app in Flutter and the web app in Next.js on the same Supabase backend',
+  ],
+  outcomesLabel: 'What is live',
+  outcomes: [
+    'An iPhone app on the App Store, released in October 2026',
+    'A web app at app.partypadi.com for browsing events and buying tickets',
+    'Organizer tools for ticketing, check-in and payouts',
+    'Campus sports with live scores, plus group runs and walks',
+  ],
+  features: [
+    {
+      title: 'What is on, campus first',
+      body: 'The home screen opens on the student’s own campus, then groups events by when they happen, who is going and what is free. Interests chosen at sign-up decide what comes first. The events shown here are sample content.',
+      callouts: ['Campus switcher', 'Category shortcuts', 'This weekend', 'Verified organizers'],
+      image: '/images/partypadi/discover.jpg',
+      imageAlt: 'PartyPadi discover screen with sample events',
+    },
+    {
+      title: 'Plan it with your people',
+      body: 'A Circle is a private group for a set of friends. Someone proposes an outing, everyone votes, and the plan moves from proposed to booked. A vote never buys anything: booking only counts once real tickets exist.',
+      callouts: ['Group polls', 'Chat', 'Invite by link or code', 'Lock in the winner'],
+      image: '/images/partypadi/circle.jpg',
+      imageAlt: 'PartyPadi Circle screen with a sample poll',
+    },
+    {
+      title: 'A ticket that works at the door',
+      body: 'Tickets arrive with a QR code and a short code as a backup. Scanning checks that the ticket is real, for this event and not already used, so the same ticket cannot get two people in.',
+      callouts: ['QR and backup code', 'Opens offline once loaded', 'Entry instructions', 'One scan per ticket'],
+      image: '/images/partypadi/ticket.jpg',
+      imageAlt: 'PartyPadi sample ticket with a QR code',
+    },
+    {
+      title: 'A studio for organizers',
+      body: 'Organizers see sales, check-ins and money in one place, and can create an event in five steps. The figures on this screen are demo data, not PartyPadi’s results.',
+      callouts: ['Tickets sold and checked in', 'Withdrawable balance', '14-day sales chart', 'New event in five steps'],
+      image: '/images/partypadi/studio.jpg',
+      imageAlt: 'PartyPadi Studio dashboard showing demo data',
+    },
+  ],
+  journeyTitle: 'From group chat to the door.',
+  journey: [
+    { title: 'Find', body: 'See what is on at your campus this week.' },
+    { title: 'Check', body: 'See which friends are already going.' },
+    { title: 'Plan', body: 'Propose it to your Circle and vote.' },
+    { title: 'Book', body: 'Pay and get a QR ticket.' },
+    { title: 'Enter', body: 'Scan in at the door.' },
   ],
 }
 
@@ -220,8 +384,10 @@ function fromProject(slug: string, focus = '50% 50%'): WorkProject | undefined {
 
 export const workProjects: WorkProject[] = [
   valgo,
+  partypadi,
   ...[
     fromProject('shight-running-club', '0% 0%'),
+    valgoWebsite,
     fromProject('asa-oro'),
     fromProject('just-what-you-need'),
     svengali,

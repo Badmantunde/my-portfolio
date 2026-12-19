@@ -35,7 +35,9 @@ Available for freelance work in Lagos, across Nigeria and remotely worldwide.
 ## Selected case studies
 
 - [ValGo: delivery app co-founded by Abiola, live on the App Store and Google Play, designed in Figma and built in Flutter with Supabase and Firebase](https://www.abiolababatunde.com/work/valgo)
+- [PartyPadi: campus events and ticketing app built by Abiola in Flutter, Next.js and Supabase, live on the App Store](https://www.abiolababatunde.com/work/partypadi)
 - [Shight Running Club: membership platform designed and built in Next.js and Supabase](https://www.abiolababatunde.com/work/shight-running-club)
+- [ValGo Website: landing page and marketing website built in Next.js, with pages for customers, vendors and riders](https://www.abiolababatunde.com/work/valgo-website)
 - [JWYN: Shopify store design and development for a Lagos retailer](https://www.abiolababatunde.com/work/just-what-you-need)
 - [Svengali Designs: Webflow website for a Lagos furniture maker, built with Sceptre Graphics](https://www.abiolababatunde.com/work/svengali-designs)
 - [Aṣá Ọ̀rọ̀: Yoruba word game designed in Figma and built in Flutter](https://www.abiolababatunde.com/work/asa-oro)
