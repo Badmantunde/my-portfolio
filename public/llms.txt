@@ -1,22 +1,43 @@
 # Abiola Babatunde
 
-> Freelance product designer based in Lagos, Nigeria, who designs in Figma and builds in Webflow, Shopify, Next.js, and Flutter. I take client products from research and UX through to a live website, store, or app.
+> Abiola Babatunde is a freelance product designer and developer based in Lagos, Nigeria, and co-founder and CTO of ValGo. He designs in Figma and builds in Webflow, Shopify, Next.js, and Flutter, taking products from research and UX through to a live website, store, or app.
 
 ## Main pages
 
 - [Home](https://www.abiolababatunde.com/)
 - [Work and case studies](https://www.abiolababatunde.com/work)
+- [Services](https://www.abiolababatunde.com/services)
 - [About](https://www.abiolababatunde.com/about)
 - [Process](https://www.abiolababatunde.com/process)
 - [Writing](https://www.abiolababatunde.com/writing)
 - [Experiments](https://www.abiolababatunde.com/experiments)
 - [Contact](https://www.abiolababatunde.com/contact)
 
+## Services
+
+Available for freelance work in Lagos, across Nigeria and remotely worldwide.
+
+- [Freelance product designer](https://www.abiolababatunde.com/services/product-designer): discovery, flows, prototypes, UI and design systems, with the option to build the product
+- [UI/UX designer](https://www.abiolababatunde.com/services/ui-ux-designer): app and website interfaces, redesigns and design systems in Figma
+- [Software developer](https://www.abiolababatunde.com/services/software-developer): web platforms in React, Next.js, TypeScript and Supabase
+- [Shopify developer](https://www.abiolababatunde.com/services/shopify-developer): store design, theme customisation and redesigns
+- [Webflow developer](https://www.abiolababatunde.com/services/webflow-developer): Figma to Webflow builds, CMS structure and SEO setup
+- [Mobile app developer](https://www.abiolababatunde.com/services/mobile-app-developer): iOS and Android apps in Flutter
+- [Website designer](https://www.abiolababatunde.com/services/website-designer): business websites in Webflow, Shopify or Next.js
+
+## Pricing
+
+- Website: $1,000 to $1,500, depending on complexity
+- Shopify store: from $800, depending on complexity
+- Mobile app (iOS and Android): about $1,500 to $3,000, depending on complexity
+- Every build includes 30 days of fixes after launch. [Full pricing and add-ons](https://www.abiolababatunde.com/services#pricing)
+
 ## Selected case studies
 
-- [ValGo: food and essentials delivery app designed in Figma and built in Flutter with Supabase and Firebase](https://www.abiolababatunde.com/work/valgo)
+- [ValGo: delivery app co-founded by Abiola, live on the App Store and Google Play, designed in Figma and built in Flutter with Supabase and Firebase](https://www.abiolababatunde.com/work/valgo)
 - [Shight Running Club: membership platform designed and built in Next.js and Supabase](https://www.abiolababatunde.com/work/shight-running-club)
 - [JWYN: Shopify store design and development for a Lagos retailer](https://www.abiolababatunde.com/work/just-what-you-need)
+- [Svengali Designs: Webflow website for a Lagos furniture maker, built with Sceptre Graphics](https://www.abiolababatunde.com/work/svengali-designs)
 - [Aṣá Ọ̀rọ̀: Yoruba word game designed in Figma and built in Flutter](https://www.abiolababatunde.com/work/asa-oro)
 - [Muzora: campus music discovery app design](https://www.abiolababatunde.com/work/muzora)
 - [RabiCoin: DeFi wallet app design](https://www.abiolababatunde.com/work/rabi-coin)
@@ -25,6 +46,9 @@
 
 ## Popular articles
 
+- [100 Orders in Two Months: What We Learned Building ValGo, on the ValGo blog](https://www.usevalgo.com/blog/100-orders-in-two-months-lessons-from-our-cto)
+- [How much does a website cost in Nigeria?](https://www.abiolababatunde.com/writing/website-cost-nigeria)
+- [How much does it cost to build a mobile app in Nigeria?](https://www.abiolababatunde.com/writing/mobile-app-cost-nigeria)
 - [Top 10 mobile app developers in Lagos (2026)](https://www.abiolababatunde.com/writing/top-mobile-app-developers-lagos)
 - [How to hire a Webflow developer](https://www.abiolababatunde.com/writing/hire-webflow-developer)
 - [How to hire a freelance Shopify developer](https://www.abiolababatunde.com/writing/hire-shopify-developer)
@@ -32,10 +56,6 @@
 - [UI/UX designer vs software developer](https://www.abiolababatunde.com/writing/ui-ux-designer-vs-software-developer)
 - [WordPress vs Webflow for small business](https://www.abiolababatunde.com/writing/wordpress-vs-webflow-small-business)
 - [When Flutter makes sense for your mobile app MVP](https://www.abiolababatunde.com/writing/flutter-mobile-app-mvp)
-
-## Services
-
-Product and UX design, design systems, Webflow design and development, Shopify store design and development, Next.js frontend development, and Flutter mobile apps.
 
 ## Contact
 

@@ -15,4 +15,8 @@ export const socialLinks = [
     label: 'GitHub',
     href: 'https://github.com/Badmantunde',
   },
+  {
+    label: 'X',
+    href: 'https://x.com/badmantunde',
+  },
 ] as const

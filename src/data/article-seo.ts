@@ -3,6 +3,7 @@ import type { Article } from './article-types'
 export const seoArticles: Article[] = [
   {
     slug: 'hire-webflow-developer',
+    seoTitle: 'How to Hire a Webflow Developer: Founder Guide',
     category: 'Webflow',
     title:
       'How to Hire a Webflow Developer (A Practical Guide for Founders and Marketing Teams)',
@@ -258,6 +259,7 @@ export const seoArticles: Article[] = [
   },
   {
     slug: 'hire-shopify-developer',
+    seoTitle: 'How to Hire a Freelance Shopify Developer: Guide',
     category: 'Shopify',
     title:
       'How to Hire a Freelance Shopify Developer (A Practical Guide for Ecommerce Brands)',

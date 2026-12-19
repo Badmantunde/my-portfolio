@@ -25,14 +25,25 @@ export function Services({ index = '03' }: { index?: string }) {
           {services.map((service, i) => (
             <li key={service.title} data-reveal className="grid gap-3 border-b border-bp-line py-7 md:grid-cols-12 md:gap-10 md:py-9">
               <span className="bp-label bp-num pt-1.5 text-bp-cyan md:col-span-1">S.{String(i + 1).padStart(2, '0')}</span>
-              <h3 className="text-2xl font-normal tracking-tight text-bp-text md:col-span-4 md:text-[28px]">{service.title}</h3>
+              <h3 className="text-2xl font-normal tracking-tight text-bp-text md:col-span-4 md:text-[28px]">
+                <Link to={`/services/${service.page}`} className="transition-colors hover:text-bp-cyan">
+                  {service.title}
+                </Link>
+              </h3>
               <p className="max-w-xl text-[15px] leading-relaxed text-bp-muted md:col-span-6 md:col-start-7">{service.description}</p>
             </li>
           ))}
         </ol>
-        <Link to="/process" className="bp-label group mt-10 inline-flex items-center gap-2 text-bp-text transition-colors hover:text-bp-cyan">
-          How I work <span aria-hidden="true" className="transition-transform group-hover:translate-x-1">→</span>
-        </Link>
+        <div className="mt-10 flex flex-wrap gap-x-8 gap-y-3">
+          {[
+            { to: '/services', label: 'All services' },
+            { to: '/process', label: 'How I work' },
+          ].map((link) => (
+            <Link key={link.to} to={link.to} className="bp-label group inline-flex items-center gap-2 text-bp-text transition-colors hover:text-bp-cyan">
+              {link.label} <span aria-hidden="true" className="transition-transform group-hover:translate-x-1">→</span>
+            </Link>
+          ))}
+        </div>
       </div>
     </section>
   )

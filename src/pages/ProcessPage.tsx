@@ -24,7 +24,7 @@ export function ProcessPage() {
   return (
     <>
       <BlueprintPageHeader
-        index="03.2"
+        index="04.2"
         label="Process"
         meta="How I work"
         title="How I design and build products."

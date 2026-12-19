@@ -29,7 +29,7 @@ export function ContactPage() {
   return (
     <>
       <BlueprintPageHeader
-        index="06"
+        index="07"
         label="Contact"
         meta="New project"
         title="Let’s build something meaningful."

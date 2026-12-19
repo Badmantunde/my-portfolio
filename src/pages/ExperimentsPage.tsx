@@ -96,7 +96,7 @@ export function ExperimentsPage() {
   return (
     <>
       <BlueprintPageHeader
-        index="05"
+        index="06"
         label="Experiments"
         meta="Working sheets"
         title="Ideas beyond the blueprint."
@@ -121,7 +121,7 @@ export function ExperimentsPage() {
         className="scroll-mt-20 border-t border-bp-line bg-bp-deep/25 py-24 md:py-32"
       >
         <div className={SHEET}>
-          <BlueprintSectionLabel index="05.1" title="Party Padi" meta="Interactive prototype" />
+          <BlueprintSectionLabel index="06.1" title="Party Padi" meta="Interactive prototype" />
           <div className="mt-12 grid gap-8 md:mt-16 lg:grid-cols-12">
             <h2 id="bp-stadium-title" className="bp-heading text-4xl text-bp-text sm:text-5xl lg:col-span-7 lg:text-[64px]">
               Choosing seats in 3D.

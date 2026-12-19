@@ -5,6 +5,7 @@ import { BlueprintPageHeader } from '../blueprint/components/BlueprintPageHeader
 import { ContactCta } from '../blueprint/components/ContactCta'
 import { SHEET, useBlueprintMotion } from '../blueprint/lib/motion'
 import { ArticleList } from '../blueprint/writing/ArticleList'
+import { ValgoArticleLink } from '../blueprint/writing/ValgoArticleLink'
 
 export function WritingPage() {
   const ref = useRef<HTMLElement>(null)
@@ -13,7 +14,7 @@ export function WritingPage() {
   return (
     <>
       <BlueprintPageHeader
-        index="04"
+        index="05"
         label="Writing"
         meta={`${articles.length} articles`}
         title="Writing on product design and building."
@@ -46,6 +47,7 @@ export function WritingPage() {
             .
           </p>
         </div>
+        <ValgoArticleLink className="mb-14 md:mb-20" />
         <ArticleList articles={articles} />
       </section>
       <ContactCta />

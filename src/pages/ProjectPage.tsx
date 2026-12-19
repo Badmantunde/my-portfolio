@@ -1,6 +1,7 @@
 import { useRef, type ReactNode } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { getArticle } from '../data/articles'
+import { servicePagesForProject } from '../data/service-pages'
 import { workProjects, getWorkProject, type ProjectFeature } from '../data/work'
 import { BlueprintGrid } from '../blueprint/components/BlueprintGrid'
 import { BlueprintPageHeader } from '../blueprint/components/BlueprintPageHeader'
@@ -89,6 +90,7 @@ export function ProjectPage() {
   const sheet = `02.${position + 1}`
   const facts = projectFacts(project)
   const article = project.relatedArticleSlug ? getArticle(project.relatedArticleSlug) : undefined
+  const projectServices = servicePagesForProject(project.slug)
   let section = 0
   const code = () => String.fromCharCode(65 + section++)
 
@@ -209,6 +211,20 @@ export function ProjectPage() {
                 </div>
               ))}
             </div>
+          </SpecRow>
+        )}
+
+        {projectServices.length > 0 && (
+          <SpecRow code={code()} title="Services used">
+            <ul className="flex flex-wrap gap-3">
+              {projectServices.map((service) => (
+                <li key={service.slug}>
+                  <Link to={`/services/${service.slug}`} className="block border border-bp-line px-4 py-2.5 text-[14px] text-bp-text/85 transition-colors hover:border-bp-cyan hover:text-bp-cyan">
+                    {service.serviceType}
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </SpecRow>
         )}
 

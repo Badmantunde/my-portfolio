@@ -115,8 +115,9 @@ export const blueprintContact = {
 
 export const primaryNav = [
   { label: 'Work', to: '/work', index: '02' },
-  { label: 'About', to: '/about', index: '03' },
-  { label: 'Writing', to: '/writing', index: '04' },
-  { label: 'Experiments', to: '/experiments', index: '05' },
-  { label: 'Contact', to: '/contact', index: '06' },
+  { label: 'Services', to: '/services', index: '03' },
+  { label: 'About', to: '/about', index: '04' },
+  { label: 'Writing', to: '/writing', index: '05' },
+  { label: 'Experiments', to: '/experiments', index: '06' },
+  { label: 'Contact', to: '/contact', index: '07' },
 ]

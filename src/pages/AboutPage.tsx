@@ -8,6 +8,7 @@ import { CoordinateMarker } from '../blueprint/components/CoordinateMarker'
 import { DimensionLine } from '../blueprint/components/DimensionLine'
 import { SHEET, useBlueprintMotion } from '../blueprint/lib/motion'
 import { Disciplines } from '../blueprint/sections/Disciplines'
+import { ValgoArticleLink } from '../blueprint/writing/ValgoArticleLink'
 
 export function AboutPage() {
   const storyRef = useRef<HTMLElement>(null)
@@ -15,17 +16,17 @@ export function AboutPage() {
 
   const record = [
     { label: 'Based', value: about.location },
-    { label: 'Practice', value: 'Design & development' },
+    { label: 'Company', value: 'Co-founder & CTO, ValGo' },
     { label: 'Community', value: 'Lions Club International' },
   ]
 
   return (
     <>
       <BlueprintPageHeader
-        index="03"
+        index="04"
         label="About"
         meta="Elevation · portrait"
-        title="From Lagos print design to product design and code."
+        title="Abiola Babatunde, designer and developer."
         intro={<p>{aboutStory.intro}</p>}
       />
 
@@ -81,6 +82,8 @@ export function AboutPage() {
               ))}
             </dl>
 
+            <ValgoArticleLink className="mt-12" />
+
             <div className="mt-12 flex flex-wrap gap-x-8 gap-y-3">
               <Link to="/work" className="bp-label group inline-flex items-center gap-2 text-bp-cyan">
                 View my work <span aria-hidden="true" className="transition-transform group-hover:translate-x-1">→</span>
@@ -93,7 +96,7 @@ export function AboutPage() {
         </div>
       </section>
 
-      <Disciplines index="03.1" />
+      <Disciplines index="04.1" />
       <ContactCta />
     </>
   )

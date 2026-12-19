@@ -10,6 +10,8 @@ const AboutPage = lazy(() => import('./pages/AboutPage').then((module) => ({ def
 const ProcessPage = lazy(() => import('./pages/ProcessPage').then((module) => ({ default: module.ProcessPage })))
 const WritingPage = lazy(() => import('./pages/WritingPage').then((module) => ({ default: module.WritingPage })))
 const ArticlePage = lazy(() => import('./pages/ArticlePage').then((module) => ({ default: module.ArticlePage })))
+const ServicesPage = lazy(() => import('./pages/ServicesPage').then((module) => ({ default: module.ServicesPage })))
+const ServicePage = lazy(() => import('./pages/ServicePage').then((module) => ({ default: module.ServicePage })))
 const ExperimentsPage = lazy(() =>
   import('./pages/ExperimentsPage').then((module) => ({ default: module.ExperimentsPage }))
 )
@@ -23,6 +25,8 @@ function App() {
           <Route index element={<HomePage />} />
           <Route path="work" element={<WorkPage />} />
           <Route path="work/:slug" element={<ProjectPage />} />
+          <Route path="services" element={<ServicesPage />} />
+          <Route path="services/:slug" element={<ServicePage />} />
           <Route path="about" element={<AboutPage />} />
           <Route path="process" element={<ProcessPage />} />
           <Route path="writing" element={<WritingPage />} />

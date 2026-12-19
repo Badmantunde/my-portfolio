@@ -1,10 +1,16 @@
 import { useRef } from 'react'
-import { faqs } from '../../data/faqs'
+import { faqs, type FAQ } from '../../data/faqs'
 import { BlueprintSectionLabel } from '../components/BlueprintSectionLabel'
 import { SHEET, useBlueprintMotion } from '../lib/motion'
 
+interface FaqProps {
+  index?: string
+  items?: FAQ[]
+  title?: string
+}
+
 /** Questions as native disclosure rows: keyboard and screen-reader friendly with no script. */
-export function Faq({ index = '06' }: { index?: string }) {
+export function Faq({ index = '06', items = faqs, title = 'Before we start.' }: FaqProps) {
   const ref = useRef<HTMLElement>(null)
   useBlueprintMotion(ref)
 
@@ -14,11 +20,11 @@ export function Faq({ index = '06' }: { index?: string }) {
         <div className="lg:col-span-4">
           <BlueprintSectionLabel index={index} title="Questions" />
           <h2 id="bp-faq-title" data-reveal className="bp-heading mt-12 text-5xl text-bp-text sm:text-6xl md:mt-16">
-            Before we start.
+            {title}
           </h2>
         </div>
         <div className="border-t border-bp-cyan/30 lg:col-span-7 lg:col-start-6">
-          {faqs.map((faq, i) => (
+          {items.map((faq, i) => (
             <details key={faq.question} className="group border-b border-bp-line">
               <summary className="flex cursor-pointer list-none items-baseline gap-5 py-6 text-bp-text transition-colors hover:text-bp-cyan [&::-webkit-details-marker]:hidden">
                 <span className="bp-label bp-num shrink-0 text-bp-cyan">Q.{String(i + 1).padStart(2, '0')}</span>

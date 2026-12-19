@@ -1,4 +1,5 @@
 import { getProject, type Project } from './projects'
+import { valgoArticle } from './proof'
 
 /**
  * Every project on the site (/work and /work/:slug), in display order. ValGo is defined here; the rest
@@ -58,15 +59,20 @@ const valgo: WorkProject = {
   slug: 'valgo',
   title: 'ValGo',
   category: 'Food & Essentials Delivery App',
-  role: 'Product design & mobile development',
+  role: 'Co-founder & CTO · Product design & mobile development',
   stack: ['Figma', 'Flutter', 'Supabase', 'Firebase'],
   extraFacts: [{ label: 'Scope', value: 'Mobile customer app · 5 vendor categories' }],
   tags: ['Flutter', 'Supabase', 'Firebase', 'Mobile app', 'Food delivery', 'Product Design'],
   seoTitle: 'ValGo: Designing and Building a Food Delivery App in Flutter',
+  liveUrl: 'https://www.usevalgo.com/',
   seoDescription:
     'Case study: ValGo, a food and essentials delivery app designed in Figma and built in Flutter with Supabase and Firebase: portion-based ordering, live tracking and verified delivery.',
   ogImage: { src: '/images/valgo/home.webp', width: 923, height: 2000 },
-  links: [],
+  links: [
+    { label: 'App Store', href: 'https://apps.apple.com/app/valgo/id6813619549' },
+    { label: 'Google Play', href: 'https://play.google.com/store/apps/details?id=com.valgo.customer' },
+    { label: 'My founder notes', href: valgoArticle.href },
+  ],
   summary:
     'A delivery app for local restaurants, pharmacies, supermarkets, bakeries and open markets, built so ordering a plate from a neighbourhood kitchen feels as precise as ordering from a chain.',
   screens: [
@@ -75,7 +81,7 @@ const valgo: WorkProject = {
     { src: '/images/valgo/order-tracking.webp', alt: 'ValGo order details with rider, delivery code and status timeline' },
   ],
   overview:
-    'ValGo is a delivery system I built end to end on the customer side: finding food and essentials nearby, building an order, paying, tracking the rider, and confirming the hand-off. It brings five kinds of vendors into one app: restaurants, pharmacies, supermarkets, bakeries and Ago Market for open-market shopping. Wallet, rewards and a rider sign-up path are built into the core navigation.',
+    'ValGo is a company I co-founded, and I lead its product and technology as CTO. It launched at Olabisi Onabanjo University in Ago Iwoye, Ogun State. It is a delivery system I built end to end on the customer side: finding food and essentials nearby, building an order, paying, tracking the rider, and confirming the hand-off. It brings five kinds of vendors into one app: restaurants, pharmacies, supermarkets, bakeries and Ago Market for open-market shopping. Wallet, rewards and a rider sign-up path are built into the core navigation.',
   challenge:
     'Local food is not sold like fast food. At a neighbourhood kitchen a plate is put together portion by portion (a scoop of jollof, a portion of beans, one moimoi, some dodo), and each part has its own price. Most delivery apps flatten that into fixed combo meals, so customers either over-order or can’t get what they actually want. On top of that, people need confidence that an order will arrive, and that it reaches the right person, before they pay for it.',
   approach: [
@@ -89,6 +95,7 @@ const valgo: WorkProject = {
   ],
   outcomesLabel: 'What the app delivers',
   outcomes: [
+    'Live on the App Store and Google Play, with more than 100 orders in the first two months after launch',
     'A complete customer journey: discovery, menu, cart, order tracking, delivery confirmation and rating',
     'Five vendor categories in one home screen, with curated lists for new, favourite and popular spots',
     'A portion-based meal builder with a live cart total',
@@ -132,6 +139,44 @@ const valgo: WorkProject = {
     { title: 'Track', body: 'Follow each timestamped stage and reach the rider directly.' },
     { title: 'Confirm', body: 'Share the delivery code once the order checks out.' },
     { title: 'Rate', body: 'Rate the delivery to close the order.' },
+  ],
+}
+
+/** Built with an agency, so the role and the credit name both. Site facts were checked on the live site in December 2026. */
+const svengali: WorkProject = {
+  slug: 'svengali-designs',
+  title: 'Svengali Designs',
+  category: 'Webflow Website for a Furniture Maker',
+  role: 'Webflow developer, with Sceptre Graphics',
+  stack: ['Webflow', 'Webflow CMS'],
+  extraFacts: [{ label: 'Location', value: 'Victoria Island, Lagos' }],
+  tags: ['Webflow', 'CMS', 'Furniture', 'Interior design', 'Website'],
+  seoTitle: 'Svengali Designs: Webflow Website for a Lagos Furniture Maker',
+  seoDescription:
+    'Case study: the Webflow website for Svengali, a Lagos furniture and interior design firm, with a CMS-driven catalogue, project pages, search and WhatsApp enquiries.',
+  summary:
+    'A Webflow website for a Lagos furniture and interior design firm with over 30 years of manufacturing behind it, built with the agency Sceptre Graphics.',
+  image: '/images/svengali/home.jpg',
+  ogImage: { src: '/images/svengali/home.jpg', width: 1280, height: 800 },
+  liveUrl: 'https://www.svengalidesigns.com/',
+  links: [],
+  overview:
+    'Svengali designs and manufactures furniture in Nigeria and takes on residential and commercial interiors. I built the company’s website in Webflow, working with the agency Sceptre Graphics. It presents the furniture range, completed projects and the company story, and gives visitors several ways to get in touch.',
+  challenge:
+    'Svengali makes many kinds of furniture and also sells interior projects, so one site has to serve someone looking for a sofa and someone furnishing an office. The range keeps changing, which means the content has to be easy to update after launch.',
+  approach: [
+    'Organised the furniture into categories, from sofas and loungers to beds, dining tables and office furniture',
+    'Used the Webflow CMS for products and projects, so new pieces can be added without rebuilding pages',
+    'Opened the homepage with the furniture itself, fanned out under the Svengali wordmark',
+    'Kept completed interiors in their own section, separate from the product catalogue',
+    'Added site search, an enquiry form, answers to common questions and a WhatsApp button',
+  ],
+  outcomesLabel: 'What is live',
+  outcomes: [
+    'A live Webflow site at svengalidesigns.com',
+    'A CMS-driven catalogue with 14 furniture categories',
+    'A projects section for completed interior work',
+    'Enquiries by form, phone, email and WhatsApp',
   ],
 }
 
@@ -179,6 +224,7 @@ export const workProjects: WorkProject[] = [
     fromProject('shight-running-club', '0% 0%'),
     fromProject('asa-oro'),
     fromProject('just-what-you-need'),
+    svengali,
     fromProject('muzora', '50% 75%'),
     fromProject('rabi-coin', '50% 0%'),
     fromProject('eclat-studio-paris', '50% 60%'),

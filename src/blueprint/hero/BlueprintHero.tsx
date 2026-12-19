@@ -134,8 +134,8 @@ export function BlueprintHero() {
       style={{ backgroundColor: heroMedia.canvasColor }}
     >
       <h1 id="bp-hero-title" className="sr-only">
-        Abiola Babatunde, product designer in Lagos who designs in Figma and builds in Webflow, Shopify, Next.js and
-        Flutter
+        Abiola Babatunde, product designer and developer in Lagos, co-founder and CTO of ValGo, building in Webflow,
+        Shopify, Next.js and Flutter
       </h1>
 
       <div className="sticky top-0 h-[100svh] overflow-hidden">

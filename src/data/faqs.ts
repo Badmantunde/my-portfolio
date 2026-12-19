@@ -1,4 +1,5 @@
 import { contact } from './contact'
+import { priceRange } from './pricing'
 
 export interface FAQ {
   question: string
@@ -6,6 +7,15 @@ export interface FAQ {
 }
 
 export const faqs: FAQ[] = [
+  {
+    question: 'Who is Abiola Babatunde?',
+    answer:
+      'Abiola Babatunde is a freelance product designer and developer in Lagos, Nigeria, and the co-founder and CTO of ValGo, a delivery app live on the App Store and Google Play. He designs in Figma and builds in Webflow, Shopify, Next.js and Flutter.',
+  },
+  {
+    question: 'How much do you charge?',
+    answer: `A website costs ${priceRange('website')}, a Shopify store starts ${priceRange('shopify')}, and a mobile app costs about ${priceRange('app')}, depending on complexity. Every build includes 30 days of fixes after launch. Design-only work and larger platforms are quoted separately.`,
+  },
   {
     question: 'What kind of product designer are you?',
     answer:
@@ -19,7 +29,7 @@ export const faqs: FAQ[] = [
   {
     question: 'What have you shipped?',
     answer:
-      'Shipped work includes ValGo, a food delivery app built in Flutter on Supabase, the Shight Running Club membership platform (Next.js and Supabase), the JWYN Shopify store for a Lagos retailer, and Aṣá Ọ̀rọ̀, a Yoruba word game built in Flutter. I have also designed mobile apps and websites for fintech, Web3, music, beauty, and AgriTech clients.',
+      'Shipped work includes ValGo, a delivery app I co-founded and built in Flutter on Supabase, the Shight Running Club membership platform (Next.js and Supabase), the JWYN Shopify store for a Lagos retailer, the Svengali Designs website in Webflow, and Aṣá Ọ̀rọ̀, a Yoruba word game built in Flutter. I have also designed mobile apps and websites for fintech, Web3, music, beauty, and AgriTech clients.',
   },
   {
     question: 'What does your process look like from kickoff to launch?',

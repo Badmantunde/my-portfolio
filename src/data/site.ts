@@ -6,7 +6,7 @@ export const siteUrl = import.meta.env?.VITE_SITE_URL ?? 'https://www.abiolababa
 
 export const site = {
   name: 'Abiola Babatunde',
-  title: 'Abiola Babatunde | Product Designer Who Builds | Lagos',
+  title: 'Abiola Babatunde | Product & UI/UX Designer, Developer',
   tagline: 'Product Designer',
   locale: 'en_NG',
   language: 'en',
@@ -36,7 +36,7 @@ export const site = {
 } as const
 
 export const defaultDescription =
-  'Freelance product designer in Lagos who designs in Figma and builds in Webflow, Shopify, Next.js and Flutter. Case studies: ValGo, Shight Running Club, JWYN and Aṣá Ọ̀rọ̀.'
+  'Abiola Babatunde is a freelance product designer and developer in Lagos, and co-founder and CTO of ValGo. Websites from $1,000, mobile apps from $1,500.'
 
 /** Shared PostalAddress for Person and LocalBusiness JSON-LD */
 export const postalAddress = {

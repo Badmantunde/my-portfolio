@@ -1,9 +1,7 @@
 import { useEffect } from 'react'
 import { useLocation } from 'react-router-dom'
-import { absoluteAsset, absoluteUrl, buildJsonLd, getSeoForPath } from '../lib/seo'
+import { absoluteAsset, absoluteUrl, buildJsonLd, getSeoForPath, JSON_LD_ID } from '../lib/seo'
 import { site } from '../data/site'
-
-const JSON_LD_ID = 'portfolio-json-ld'
 
 function upsertMeta(
   key: string,

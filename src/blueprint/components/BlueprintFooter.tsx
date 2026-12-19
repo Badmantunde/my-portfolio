@@ -1,11 +1,13 @@
 import { Link } from 'react-router-dom'
 import { contact } from '../../data/contact'
+import { servicePages } from '../../data/service-pages'
 import { site } from '../../data/site'
 import { socialLinks } from '../../data/social'
 import { SHEET } from '../lib/motion'
 
 const pages = [
   { label: 'Work', to: '/work' },
+  { label: 'Services', to: '/services' },
   { label: 'About', to: '/about' },
   { label: 'Process', to: '/process' },
   { label: 'Writing', to: '/writing' },
@@ -27,16 +29,28 @@ export function BlueprintFooter() {
   return (
     <footer className={`${SHEET} pb-2 pt-16`}>
       <div className="grid gap-12 pb-16 md:grid-cols-12">
-        <div className="md:col-span-5">
+        <div className="md:col-span-4">
           <p className="bp-label text-bp-text">{site.name}</p>
           <p className="mt-4 max-w-sm text-[15px] leading-relaxed text-bp-muted">
-            Product designer in Lagos who designs in Figma and builds in Webflow, Shopify, Next.js and Flutter.
+            Product designer and developer in Lagos. Co-founder and CTO of ValGo. Builds in Webflow, Shopify, Next.js and Flutter.
           </p>
           <a href={`mailto:${contact.email}`} className="mt-6 inline-block text-[15px] text-bp-text transition-colors hover:text-bp-cyan">
             {contact.email}
           </a>
         </div>
-        <nav aria-label="Footer" className="md:col-span-3 md:col-start-7">
+        <nav aria-label="Services" className="md:col-span-3 md:col-start-6">
+          <h2 className="bp-label text-[9.5px] text-bp-cyan">Hire me as a</h2>
+          <ul className="mt-4 space-y-2.5">
+            {servicePages.map((page) => (
+              <li key={page.slug}>
+                <Link to={`/services/${page.slug}`} className="text-[15px] text-bp-text/85 transition-colors hover:text-bp-cyan">
+                  {page.name}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+        <nav aria-label="Footer" className="md:col-span-2">
           <h2 className="bp-label text-[9.5px] text-bp-cyan">Index</h2>
           <ul className="mt-4 space-y-2.5">
             {pages.map((page) => (
@@ -48,7 +62,7 @@ export function BlueprintFooter() {
             ))}
           </ul>
         </nav>
-        <div className="md:col-span-3">
+        <div className="md:col-span-2">
           <h2 className="bp-label text-[9.5px] text-bp-cyan">Elsewhere</h2>
           <ul className="mt-4 space-y-2.5">
             {[...socialLinks, { label: 'WhatsApp', href: contact.whatsapp.href }].map((link) => (

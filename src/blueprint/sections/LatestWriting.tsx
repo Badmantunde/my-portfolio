@@ -4,6 +4,7 @@ import { articles } from '../../data/articles'
 import { BlueprintSectionLabel } from '../components/BlueprintSectionLabel'
 import { SHEET, useBlueprintMotion } from '../lib/motion'
 import { ArticleList } from '../writing/ArticleList'
+import { ValgoArticleLink } from '../writing/ValgoArticleLink'
 
 const HOME_ARTICLES = 4
 
@@ -23,7 +24,8 @@ export function LatestWriting({ index = '05' }: { index?: string }) {
             All articles <span aria-hidden="true" className="transition-transform group-hover:translate-x-1">→</span>
           </Link>
         </div>
-        <ArticleList articles={articles.slice(0, HOME_ARTICLES)} headingLevel="h3" className="mt-14 md:mt-20" />
+        <ValgoArticleLink className="mt-14 md:mt-20" />
+        <ArticleList articles={articles.slice(0, HOME_ARTICLES)} headingLevel="h3" className="mt-12" />
       </div>
     </section>
   )

@@ -18,8 +18,8 @@ export const metrics = [
 export const aboutStory = {
   image: '/images/abiola-about.png',
   intro:
-    'I started with CorelDRAW flyers in Lagos. Today I design digital products in Figma and build them in Webflow, Shopify, Next.js, and Flutter for clients in Nigeria and worldwide.',
-  caption: 'Lagos, Nigeria · Product Designer · Lions Club International',
+    'I am Abiola Babatunde, co-founder and CTO of ValGo and a freelance product designer who builds. I started with CorelDRAW flyers in Lagos. Today I design digital products in Figma and build them in Webflow, Shopify, Next.js, and Flutter for clients in Nigeria and worldwide.',
+  caption: 'Lagos, Nigeria · Product Designer · Co-founder & CTO, ValGo · Lions Club International',
   sections: [
     {
       heading: 'Where it started',
@@ -39,7 +39,8 @@ export const aboutStory = {
     {
       heading: 'What I do today',
       paragraphs: [
-        'Today I work as a freelance product designer who also builds. I design in Figma and ship in Webflow, Shopify, Next.js, and Flutter. Recent work includes ValGo, a food delivery app built in Flutter on Supabase, a membership platform for a Lagos running club, a Shopify store for a Lagos retailer, and a Flutter game that teaches Yoruba.',
+        'I am co-founder and CTO of ValGo, a delivery app that launched at Olabisi Onabanjo University in Ago Iwoye and passed 100 orders in its first two months. I designed the customer app and built it in Flutter on Supabase.',
+        'I also work as a freelance product designer who builds. I design in Figma and ship in Webflow, Shopify, Next.js, and Flutter. Recent work includes a Webflow site for a Lagos furniture maker, a membership platform for a Lagos running club, a Shopify store for a Lagos retailer, and a Flutter game that teaches Yoruba.',
         'The thread from those Lagos street flyers to the products I ship now is the same: understand the audience, design with intention, and build something that works in the real world.',
       ],
     },

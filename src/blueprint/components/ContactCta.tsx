@@ -6,10 +6,12 @@ import { ConstructionLine } from './ConstructionLine'
 
 interface ContactCtaProps {
   title?: string
+  /** Service page slug, preselected in the contact form. */
+  service?: string
 }
 
 /** Closing invitation on every page except Contact: a final construction line down to the next project. */
-export function ContactCta({ title = 'Let’s build something meaningful.' }: ContactCtaProps) {
+export function ContactCta({ title = 'Let’s build something meaningful.', service }: ContactCtaProps) {
   const ref = useRef<HTMLElement>(null)
   useBlueprintMotion(ref, { start: 'top 75%', end: 'center 55%' })
 
@@ -25,7 +27,7 @@ export function ContactCta({ title = 'Let’s build something meaningful.' }: Co
           <ConstructionLine orientation="vertical" tone="accent" />
         </div>
         <Link
-          to={'/contact'}
+          to={service ? `/contact?service=${service}` : '/contact'}
           className="group relative inline-flex items-center gap-4 border border-bp-cyan/60 px-8 py-4 transition-colors hover:border-bp-cyan hover:bg-bp-cyan/10"
         >
           <span aria-hidden="true" className="absolute -left-px -top-px h-2 w-2 border-l border-t border-bp-cyan" />

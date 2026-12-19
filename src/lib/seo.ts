@@ -1,5 +1,10 @@
 import { articles, getArticle, getArticleOgImage } from '../data/articles'
 import { experiments } from '../data/blueprint'
+import { contact } from '../data/contact'
+import { faqs, type FAQ } from '../data/faqs'
+import { getPackage } from '../data/pricing'
+import { valgoArticle } from '../data/proof'
+import { getServicePage, servicePages, servicePagesUpdated } from '../data/service-pages'
 import { getWorkProject, workProjects } from '../data/work'
 import { defaultDescription, postalAddress, site, siteUrl } from '../data/site'
 
@@ -16,12 +21,16 @@ export interface PageSeo {
   imageHeight?: number
 }
 
+/** Shared by the prerendered tag and the client update, so navigation replaces the data instead of adding a copy. */
+export const JSON_LD_ID = 'portfolio-json-ld'
+
 const baseKeywords = [...site.keywords]
 
 /** Every route to prerender: indexable pages plus noindex ones (e.g. 404, empty experiments). */
 export function prerenderPaths(): string[] {
   return [
     ...Object.keys(staticPages),
+    ...servicePages.map((page) => `/services/${page.slug}`),
     ...workProjects.map((project) => `/work/${project.slug}`),
     ...articles.map((article) => `/writing/${article.slug}`),
   ]
@@ -71,11 +80,17 @@ const staticPages: Record<string, PageSeo> = {
       'food delivery app design',
     ]
   ),
+  '/services': pageSeo(
+    'Design and Development Services | Abiola Babatunde',
+    'Hire a product designer, UI/UX designer, software developer, Shopify developer, Webflow developer or Flutter app developer. One person in Lagos, working worldwide.',
+    '/services',
+    servicePages.map((page) => page.name.toLowerCase())
+  ),
   '/about': pageSeo(
-    'About Abiola Babatunde | Product Designer in Lagos',
-    'From CorelDRAW flyers in Lagos to designing and building digital products. My background, how I work, and the kind of projects I take on.',
+    'About Abiola Babatunde | Designer, Developer, ValGo CTO',
+    'Abiola Babatunde is a product designer and developer in Lagos and co-founder and CTO of ValGo. How he went from CorelDRAW flyers to building live products.',
     '/about',
-    ['Abiola Babatunde', 'product designer Lagos', 'product designer who codes']
+    ['Abiola Babatunde', 'Abiola Babatunde ValGo', 'product designer Lagos']
   ),
   '/process': pageSeo(
     'How I Design and Build Products | Abiola Babatunde',
@@ -112,6 +127,11 @@ const staticPages: Record<string, PageSeo> = {
 
 export function getSeoForPath(pathname: string): PageSeo {
   if (staticPages[pathname]) return staticPages[pathname]
+
+  const servicePage = getServicePage(pathname.match(/^\/services\/([^/]+)$/)?.[1] ?? '')
+  if (servicePage) {
+    return pageSeo(servicePage.seoTitle, servicePage.seoDescription, pathname, servicePage.keywords)
+  }
 
   const workMatch = pathname.match(/^\/work\/([^/]+)$/)
   if (workMatch) {
@@ -231,7 +251,7 @@ export function buildSeoHeadHtml(seo: PageSeo) {
     <meta name="twitter:image" content="${image}" />
     <meta name="twitter:image:alt" content="${escapeHtml(imageAlt)}" />
 
-    <script type="application/ld+json">${jsonLd}</script>`
+    <script type="application/ld+json" id="${JSON_LD_ID}">${jsonLd}</script>`
 }
 
 export function absoluteAsset(path: string) {
@@ -242,6 +262,36 @@ export function absoluteAsset(path: string) {
 /** "Jun 2026" -> "2026-06" (ISO 8601 month precision, valid for schema.org dates) */
 export function isoMonth(value: string): string | undefined {
   return parseContentDate(value)?.slice(0, 7)
+}
+
+function faqJsonLd(items: FAQ[], path: string) {
+  return {
+    '@type': 'FAQPage',
+    '@id': `${absoluteUrl(path)}#faq`,
+    isPartOf: { '@id': `${absoluteUrl(path)}#webpage` },
+    mainEntity: items.map((item) => ({
+      '@type': 'Question',
+      name: item.question,
+      acceptedAnswer: { '@type': 'Answer', text: item.answer },
+    })),
+  }
+}
+
+const sectionNames: Record<string, string> = { services: 'Services', work: 'Work', writing: 'Writing' }
+
+/** Home > section > page, for pages nested under a section. */
+function breadcrumbJsonLd(path: string) {
+  const [, section, slug] = path.split('/')
+  const name = getServicePage(slug)?.name ?? getWorkProject(slug)?.title ?? getArticle(slug)?.title
+  if (!slug || !name || !sectionNames[section]) return undefined
+  return {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { name: 'Home', path: '/' },
+      { name: sectionNames[section], path: `/${section}` },
+      { name, path },
+    ].map((crumb, i) => ({ '@type': 'ListItem', position: i + 1, name: crumb.name, item: absoluteUrl(crumb.path) })),
+  }
 }
 
 export function buildJsonLd(seo: PageSeo) {
@@ -262,7 +312,7 @@ export function buildJsonLd(seo: PageSeo) {
       url: absoluteUrl('/'),
       image: absoluteAsset(site.headshot),
       email: site.email,
-      jobTitle: 'Product Designer',
+      jobTitle: ['Product Designer', 'Chief Technology Officer', 'UI/UX Designer', 'Software Developer', 'Shopify Developer', 'Webflow Developer', 'Mobile App Developer'],
       description: defaultDescription,
       knowsAbout: [
         'Product Design',
@@ -275,7 +325,22 @@ export function buildJsonLd(seo: PageSeo) {
         'Design Systems',
       ],
       address: { ...postalAddress },
+      worksFor: {
+        '@type': 'Organization',
+        // The id ValGo's own site uses, so both sites describe the same company and person.
+        '@id': 'https://www.usevalgo.com/#organization',
+        name: 'ValGo',
+        url: 'https://www.usevalgo.com',
+      },
       sameAs: site.sameAs,
+      subjectOf: {
+        '@type': 'BlogPosting',
+        '@id': `${valgoArticle.href}#article`,
+        headline: valgoArticle.title,
+        url: valgoArticle.href,
+        datePublished: valgoArticle.datePublished,
+        author: { '@id': `${absoluteUrl('/')}#person` },
+      },
     },
     {
       '@type': 'ProfessionalService',
@@ -286,16 +351,28 @@ export function buildJsonLd(seo: PageSeo) {
       description: defaultDescription,
       address: { ...postalAddress },
       areaServed: ['Lagos', 'Nigeria', 'Worldwide'],
+      email: site.email,
+      telephone: contact.whatsapp.phone,
+      sameAs: site.sameAs,
       founder: { '@id': `${absoluteUrl('/')}#person` },
+      hasOfferCatalog: {
+        '@type': 'OfferCatalog',
+        name: 'Services',
+        itemListElement: servicePages.map((page) => ({
+          '@type': 'Offer',
+          itemOffered: { '@type': 'Service', name: page.serviceType, url: absoluteUrl(`/services/${page.slug}`) },
+        })),
+      },
     },
     {
-      '@type': 'WebPage',
+      '@type': seo.path === '/about' ? 'ProfilePage' : 'WebPage',
       '@id': `${absoluteUrl(seo.path)}#webpage`,
       url: absoluteUrl(seo.path),
       name: seo.title,
       description: seo.description,
       isPartOf: { '@id': `${absoluteUrl('/')}#website` },
       about: { '@id': `${absoluteUrl('/')}#person` },
+      ...(seo.path === '/about' && { mainEntity: { '@id': `${absoluteUrl('/')}#person` } }),
       inLanguage: site.language,
       ...(seo.image && {
         primaryImageOfPage: {
@@ -307,6 +384,38 @@ export function buildJsonLd(seo: PageSeo) {
       }),
     },
   ]
+
+  const breadcrumb = breadcrumbJsonLd(seo.path)
+  if (breadcrumb) graph.push(breadcrumb)
+  if (seo.path === '/') graph.push(faqJsonLd(faqs, '/'))
+
+  const servicePage = getServicePage(seo.path.match(/^\/services\/([^/]+)$/)?.[1] ?? '')
+  if (servicePage) {
+    graph.push(
+      {
+        '@type': 'Service',
+        '@id': `${absoluteUrl(seo.path)}#service`,
+        name: servicePage.heading.replace(/\.$/, ''),
+        serviceType: servicePage.serviceType,
+        description: servicePage.answer,
+        url: absoluteUrl(seo.path),
+        provider: { '@id': `${absoluteUrl('/')}#person` },
+        areaServed: ['Lagos', 'Nigeria', 'Worldwide'],
+        ...(servicePage.pricing && {
+          offers: {
+            '@type': 'Offer',
+            priceSpecification: {
+              '@type': 'PriceSpecification',
+              priceCurrency: 'USD',
+              minPrice: getPackage(servicePage.pricing).min,
+              ...(getPackage(servicePage.pricing).max && { maxPrice: getPackage(servicePage.pricing).max }),
+            },
+          },
+        }),
+      },
+      faqJsonLd(servicePage.faqs, seo.path)
+    )
+  }
 
   if (seo.type === 'article') {
     const slug = seo.path.replace('/writing/', '')
@@ -360,6 +469,7 @@ export function buildJsonLd(seo: PageSeo) {
 
 export function allSitemapPaths(): string[] {
   const paths = Object.keys(staticPages).filter((path) => !staticPages[path].noIndex)
+  for (const page of servicePages) paths.push(`/services/${page.slug}`)
   for (const project of workProjects) paths.push(`/work/${project.slug}`)
   for (const article of articles) paths.push(`/writing/${article.slug}`)
   return paths
@@ -402,13 +512,15 @@ export function lastmodForPath(path: string): string | undefined {
     if (article) return parseContentDate(article.date)
   }
 
+  if (path.startsWith('/services')) return servicePagesUpdated
+
   // Other pages have no recorded modification date; omit lastmod rather than invent one.
   return undefined
 }
 
 function sitemapMeta(path: string): { changefreq: string; priority: string } {
   if (path === '/') return { changefreq: 'weekly', priority: '1.0' }
-  if (path === '/work' || path === '/contact') return { changefreq: 'weekly', priority: '0.9' }
+  if (path === '/work' || path === '/contact' || path.startsWith('/services')) return { changefreq: 'weekly', priority: '0.9' }
   if (
     path === '/about' ||
     path === '/process' ||

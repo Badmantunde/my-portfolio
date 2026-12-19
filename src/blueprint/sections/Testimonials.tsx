@@ -1,4 +1,5 @@
 import { useRef } from 'react'
+import { liveWork } from '../../data/proof'
 import { testimonials } from '../../data/testimonials'
 import { BlueprintSectionLabel } from '../components/BlueprintSectionLabel'
 import { SHEET, useBlueprintMotion } from '../lib/motion'
@@ -27,6 +28,20 @@ export function Testimonials({ index = '04' }: { index?: string }) {
                   {testimonial.name ? [testimonial.name, testimonial.role].filter(Boolean).join(' · ') : 'Client review'}
                 </figcaption>
               </figure>
+            </li>
+          ))}
+        </ul>
+        <h3 className="bp-label mt-10 text-bp-cyan">See it live</h3>
+        <ul className="mt-6 grid border-l border-t border-bp-line sm:grid-cols-2 lg:grid-cols-5">
+          {liveWork.map((item) => (
+            <li key={item.href} className="border-b border-r border-bp-line">
+              <a href={item.href} target="_blank" rel="noopener" className="group block h-full px-5 py-6">
+                <span className="block text-[16px] text-bp-text transition-colors group-hover:text-bp-cyan">
+                  {item.name} <span aria-hidden="true" className="text-bp-cyan">↗</span>
+                </span>
+                <span className="mt-1.5 block text-[13px] leading-relaxed text-bp-muted">{item.note}</span>
+                <span className="sr-only">(opens in a new tab)</span>
+              </a>
             </li>
           ))}
         </ul>

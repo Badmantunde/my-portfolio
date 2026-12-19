@@ -1,6 +1,7 @@
 import { useRef } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { articles, getArticle } from '../data/articles'
+import { servicePageForArticle } from '../data/service-pages'
 import { getWorkProject } from '../data/work'
 import { BlueprintGrid } from '../blueprint/components/BlueprintGrid'
 import { BlueprintSectionLabel } from '../blueprint/components/BlueprintSectionLabel'
@@ -20,6 +21,7 @@ export function ArticlePage() {
   if (!article) return <NotFoundPage />
 
   const related = article.relatedProjectSlug ? getWorkProject(article.relatedProjectSlug) : undefined
+  const service = servicePageForArticle(article.slug)
   const position = articles.indexOf(article)
   const more = [...articles.slice(position + 1), ...articles.slice(0, position)].slice(0, MORE_ARTICLES)
   let headingNumber = 0
@@ -146,6 +148,19 @@ export function ArticlePage() {
                 <span aria-hidden="true" className="text-bp-cyan transition-transform group-hover:translate-x-1">→</span>
               </Link>
             )}
+
+            {service && (
+              <Link
+                to={`/services/${service.slug}`}
+                className="group mt-10 flex items-center justify-between gap-6 border-y border-bp-line py-6 transition-colors hover:text-bp-cyan"
+              >
+                <span>
+                  <span className="bp-label block text-bp-cyan">Hire me for this</span>
+                  <span className="mt-2 block text-lg text-bp-text transition-colors group-hover:text-bp-cyan">{service.heading}</span>
+                </span>
+                <span aria-hidden="true" className="text-bp-cyan transition-transform group-hover:translate-x-1">→</span>
+              </Link>
+            )}
           </div>
         </div>
       </article>
@@ -160,7 +175,7 @@ export function ArticlePage() {
         </div>
       </section>
 
-      <ContactCta />
+      <ContactCta service={service?.slug} />
     </>
   )
 }

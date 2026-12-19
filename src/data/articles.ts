@@ -1,4 +1,5 @@
 import { lagosAppDevelopersArticle } from './article-lagos-app-developers'
+import { costArticles } from './article-costs'
 import { seoArticles } from './article-seo'
 import type { Article, ArticleImage } from './article-types'
 export type { Article, ArticleCta, ArticleCtaLink, ArticleImage, ArticleSection } from './article-types'
@@ -453,6 +454,7 @@ const coreArticles: Article[] = [
 ]
 
 export const articles: Article[] = [
+  ...costArticles,
   lagosAppDevelopersArticle,
   coreArticles[0],
   ...seoArticles,

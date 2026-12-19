@@ -1,10 +1,12 @@
-import { useState, type FormEvent } from 'react'
+import { useEffect, useState, type FormEvent } from 'react'
+import { useSearchParams } from 'react-router-dom'
 import { contact } from '../../data/contact'
+import { getServicePage } from '../../data/service-pages'
 import { services } from '../../data/services'
 
 type FormStatus = 'idle' | 'submitting' | 'success' | 'error'
 
-const budgetOptions = ['Not sure yet', 'Under $2,000', '$2,000 to $5,000', '$5,000 to $10,000', '$10,000+']
+const budgetOptions = ['Not sure yet', '$800 to $1,500', '$1,500 to $3,000', '$3,000 to $5,000', '$5,000+']
 const timelineOptions = ['ASAP', 'Within 1 month', '1 to 3 months', 'Flexible']
 
 const emptyForm = { name: '', email: '', service: '', budget: '', timeline: '', message: '' }
@@ -17,6 +19,14 @@ const label = 'bp-label block text-[9.5px]'
 export function ContactForm() {
   const [status, setStatus] = useState<FormStatus>('idle')
   const [form, setForm] = useState(emptyForm)
+  const [params] = useSearchParams()
+  const requested = getServicePage(params.get('service') ?? '')?.contactOption
+
+  // Applied after mount: the prerendered form has no query string, so the first render must match it.
+  useEffect(() => {
+    if (requested) setForm((current) => (current.service ? current : { ...current, service: requested }))
+  }, [requested])
+
   const set = (key: keyof typeof emptyForm) => (event: { target: { value: string } }) =>
     setForm((current) => ({ ...current, [key]: event.target.value }))
 
